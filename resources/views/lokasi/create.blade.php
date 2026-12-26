@@ -1,18 +1,28 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tambah Lokasi</h2>
-    </x-slot>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <form action="{{ route('lokasi.store') }}" method="POST">
-                    @csrf
-                    <label>Nama Lokasi</label>
-                    <input type="text" name="nama" class="w-full border rounded p-2 mt-1" required>
-                    <button class="bg-blue-500 text-white px-4 py-2 rounded mt-4">Simpan</button>
-                    <a href="{{ route('lokasi.index') }}" class="ml-2">Batal</a>
-                </form>
-            </div>
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h3>Tambah Lokasi</h3>
+    <form action="{{ route('lokasi.store') }}" method="POST">
+        @csrf
+        <div class="mb-3">
+            <label>Nama Lokasi</label>
+            <input type="text" name="nama" class="form-control" required>
         </div>
-    </div>
-</x-app-layout>
+        <div class="mb-3">
+            <label>Gedung</label>
+            <input type="text" name="gedung" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label>Lantai</label>
+            <input type="text" name="lantai" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label>Keterangan</label>
+            <input type="text" name="keterangan" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="{{ route('lokasi.index') }}" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>
+@endsection
