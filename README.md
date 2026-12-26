@@ -37,9 +37,10 @@ Laravel (PHP), MySQL, HTML/CSS/JS, RESTful API (JSON), Git/GitHub
 8. C:\xampp\php\php.exe artisan serve
 9. Buka: http://127.0.0.1:8000/frontend.html
 
-## Akun Uji (Data Fiktif)
-- Petugas: admin@test.com / password
-- Peminjam: user@test.com / password
+## Akun Uji
+- Petugas: admin@test.com
+- Peminjam: user@test.com
+- Password akun uji dibagikan secara privat via Edlink / ke dosen, tidak ditulis di repo publik.
 
 ## Kontrak API
 - POST /api/login -> 200 + token, 401 kalau salah
@@ -52,5 +53,5 @@ Laravel (PHP), MySQL, HTML/CSS/JS, RESTful API (JSON), Git/GitHub
 Tabel U01-U08 ada di Laporan (PDF). Uji pengguna: 1 peserta di luar tim.
 
 ## Deployment
-URL Aplikasi: (isi setelah deploy)
+URL Aplikasi: (isi setelah deploy ke Railway)
 Versi Rilis: v1.0.0
