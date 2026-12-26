@@ -25,4 +25,4 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
 
 EXPOSE 80
-CMD ["sh", "-c", "touch database/database.sqlite; php artisan migrate --seed --force; apache2-foreground"]
+CMD ["sh", "-c", "touch database/database.sqlite; touch storage/logs/laravel.log; chown -R www-data:www-data storage bootstrap/cache database; chmod -R 775 storage bootstrap/cache; php artisan migrate --seed --force; chown -R www-data:www-data storage bootstrap/cache database; apache2-foreground"]
