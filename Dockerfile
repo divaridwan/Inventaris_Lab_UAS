@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.3-apache
 
 # Ambil Node.js 20 dari image Node (tanpa curl)
 COPY --from=node:20-bookworm /usr/local/bin/node /usr/local/bin/node
