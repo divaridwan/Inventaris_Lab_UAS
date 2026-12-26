@@ -1,33 +1,30 @@
 FROM php:8.4-apache
 
-# Ambil Node.js 20 dari image Node (tanpa curl)
-COPY --from=node:20-bookworm /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:20-bookworm /usr/local/bin/npm /usr/local/bin/npm
-COPY --from=node:20-bookworm /usr/local/bin/npx /usr/local/bin/npx
-COPY --from=node:20-bookworm /usr/local/bin/corepack /usr/local/bin/corepack
-COPY --from=node:20-bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
-
-RUN apt-get update \
-    && apt-get install -y git unzip libzip-dev libpng-dev libonig-dev libxml2-dev libsqlite3-dev pkg-config \
-    && docker-php-ext-install pdo pdo_sqlite zip gd mbstring \
-    && a2enmod rewrite
-
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=node:20 /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:20 /usr/local/bin/npm /usr/local/bin/npm
+COPY --from=node:20 /usr/local/bin/npx /usr/local/bin/npx
+COPY --from=node:20 /usr/local/bin/corepack /usr/local/bin/corepack
+COPY --from=node:20 /usr/local/lib/node_modules /usr/local/lib/node_modules
+
+RUN apt-get update && apt-get install -y git curl libpng-dev libonig-dev libxml2-dev libzip-dev zip unzip sqlite3 libsqlite3-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
+
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader \
-    && npm install \
-    && npm run build \
-    && mkdir -p database \
-    && touch database/database.sqlite \
-    && chown -R www-data:www-data storage bootstrap/cache database \
-    && chmod -R 775 storage bootstrap/cache database
+RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
-    && sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+RUN npm ci && npm run build
+
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
+RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
 
 EXPOSE 80
-CMD sh -c "php artisan migrate --force; apache2-foreground"
+
+CMD ["apache2-foreground"]
