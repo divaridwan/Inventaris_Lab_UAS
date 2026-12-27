@@ -1,19 +1,16 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="container" style="max-width: 600px; margin: 20px auto;">
+<x-app-layout>
+<div style="max-width: 600px; margin: 20px auto; padding: 0 15px;">
     <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
         <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Tambah Peminjaman</h2>
         <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Masukkan detail peminjaman barang.</p>
 
-        {{-- PESAN ERROR UTAMA - BIAR KELIHATAN --}}
+        {{-- KOTAK MERAH ERROR - BIAR KELIHATAN --}}
         @if($errors->any())
             <div style="background: #ffe0e0; color: #c00; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;">
                 <strong>Gagal Simpan:</strong> {{ $errors->first() }}
             </div>
         @endif
 
-        {{-- PESAN SUKSES --}}
         @if(session('success'))
             <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
                 {{ session('success') }}
@@ -72,4 +69,4 @@
         </form>
     </div>
 </div>
-@endsection
+</x-app-layout>
