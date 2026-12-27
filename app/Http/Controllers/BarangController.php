@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Barang;
@@ -11,8 +10,9 @@ class BarangController extends Controller
 {
     public function index()
     {
-        $barangs = Barang::with(['kategori', 'lokasi'])->get();
-        return view('barang.index', compact('barangs'));
+        $barangs = Barang::with(['kategori', 'lokasi'])->latest()->get();
+        $barang = $barangs;
+        return view('barang.index', compact('barangs', 'barang'));
     }
 
     public function create()
@@ -24,43 +24,58 @@ class BarangController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'kode_barang' => 'required|string|max:255',
+            'nama' => 'required|string|max:255',
+            'kategori_id' => 'required',
+            'lokasi_id' => 'required',
+            'jumlah' => 'required|numeric|min:1',
+            'kondisi' => 'nullable|string',
+            'deskripsi' => 'nullable|string',
+        ]);
+
         Barang::create([
-            'kode_barang' => $request->kode_barang ?? $request->kode_aset,
-            'nama' => $request->nama ?? $request->nama_barang,
+            'kode_barang' => $request->kode_barang,
+            'nama' => $request->nama,
             'kategori_id' => $request->kategori_id,
             'lokasi_id' => $request->lokasi_id,
             'jumlah' => $request->jumlah,
-            'kondisi' => $request->kondisi,
-            'deskripsi' => $request->deskripsi ?? $request->keterangan,
+            'kondisi' => $request->kondisi ?? 'Baik',
+            'deskripsi' => $request->deskripsi,
         ]);
-        return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambahkan');
+
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambah');
     }
 
-    public function edit($id)
+    public function edit(Barang $barang)
     {
-        $barang = Barang::findOrFail($id);
         $kategoris = Kategori::all();
         $lokasis = Lokasi::all();
         return view('barang.edit', compact('barang', 'kategoris', 'lokasis'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Barang $barang)
     {
-        Barang::findOrFail($id)->update([
-            'kode_barang' => $request->kode_barang ?? $request->kode_aset,
-            'nama' => $request->nama ?? $request->nama_barang,
-            'kategori_id' => $request->kategori_id,
-            'lokasi_id' => $request->lokasi_id,
-            'jumlah' => $request->jumlah,
-            'kondisi' => $request->kondisi,
-            'deskripsi' => $request->deskripsi ?? $request->keterangan,
+        $barang->update([
+            'kode_barang' => $request->kode_barang ?? $barang->kode_barang,
+            'nama' => $request->nama ?? $barang->nama,
+            'kategori_id' => $request->kategori_id ?? $barang->kategori_id,
+            'lokasi_id' => $request->lokasi_id ?? $barang->lokasi_id,
+            'jumlah' => $request->jumlah ?? $barang->jumlah,
+            'kondisi' => $request->kondisi ?? $barang->kondisi,
+            'deskripsi' => $request->deskripsi ?? $barang->deskripsi,
         ]);
-        return redirect()->route('barang.index')->with('success', 'Barang berhasil diubah');
+        return redirect()->route('barang.index')->with('success', 'Barang diupdate');
     }
 
-    public function destroy($id)
+    public function destroy(Barang $barang)
     {
-        Barang::findOrFail($id)->delete();
-        return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus');
+        $barang->delete();
+        return redirect()->route('barang.index')->with('success', 'Barang dihapus');
+    }
+
+    public function show(Barang $barang)
+    {
+        return view('barang.show', compact('barang'));
     }
 }
