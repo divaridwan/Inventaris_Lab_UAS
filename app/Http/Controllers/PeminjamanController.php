@@ -10,14 +10,16 @@ class PeminjamanController extends Controller
     public function index()
     {
         $peminjamans = Peminjaman::with(['barang', 'user'])->latest()->get();
-        $barang = Barang::all();
-        return view('peminjaman.index', compact('peminjamans', 'barang'));
+        $barangs = Barang::all();
+        $barang = $barangs;
+        return view('peminjaman.index', compact('peminjamans', 'barang', 'barangs'));
     }
 
     public function create()
     {
-        $barang = Barang::all();
-        return view('peminjaman.create', compact('barang'));
+        $barangs = Barang::all();
+        $barang = $barangs;
+        return view('peminjaman.create', compact('barang', 'barangs'));
     }
 
     public function store(Request $request)
@@ -54,13 +56,15 @@ class PeminjamanController extends Controller
 
     public function show(Peminjaman $peminjaman)
     {
-        return view('peminjaman.show', compact('peminjaman'));
+        $peminjamans = $peminjaman;
+        return view('peminjaman.show', compact('peminjaman', 'peminjamans'));
     }
 
     public function edit(Peminjaman $peminjaman)
     {
-        $barang = Barang::all();
-        return view('peminjaman.edit', compact('peminjaman', 'barang'));
+        $barangs = Barang::all();
+        $barang = $barangs;
+        return view('peminjaman.edit', compact('peminjaman', 'barang', 'barangs'));
     }
 
     public function update(Request $request, Peminjaman $peminjaman)
