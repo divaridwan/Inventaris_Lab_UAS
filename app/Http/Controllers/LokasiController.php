@@ -20,32 +20,27 @@ class LokasiController extends Controller
 
     public function store(Request $request)
     {
+        $nama = $request->nama_ruang ?? $request->nama_lokasi ?? $request->nama;
+        $request->merge(['nama_ruang' => $nama, 'nama' => $nama, 'nama_lokasi' => $nama]);
+
         $request->validate([
-            'nama' => 'nullable|string|max:255',
-            'nama_lokasi' => 'nullable|string|max:255',
+            'nama_ruang' => 'required|string|max:255',
         ]);
 
-        $data = $request->all();
-        // Biar dua-duanya keisi, nama dan nama_lokasi disamain
-        $data['nama'] = $request->nama ?? $request->nama_lokasi;
-        $data['nama_lokasi'] = $request->nama_lokasi ?? $request->nama;
-
-        Lokasi::create($data);
+        Lokasi::create($request->all());
         return redirect()->route('lokasi.index')->with('success', 'Lokasi berhasil ditambah');
     }
 
     public function edit(Lokasi $lokasi)
     {
-        $lokasis = $lokasi;
-        return view('lokasi.edit', compact('lokasi', 'lokasis'));
+        return view('lokasi.edit', compact('lokasi'));
     }
 
     public function update(Request $request, Lokasi $lokasi)
     {
-        $data = $request->all();
-        $data['nama'] = $request->nama ?? $request->nama_lokasi ?? $lokasi->nama;
-        $data['nama_lokasi'] = $request->nama_lokasi ?? $request->nama ?? $lokasi->nama_lokasi;
-        $lokasi->update($data);
+        $nama = $request->nama_ruang ?? $request->nama_lokasi ?? $request->nama ?? $lokasi->nama_ruang;
+        $request->merge(['nama_ruang' => $nama, 'nama' => $nama, 'nama_lokasi' => $nama]);
+        $lokasi->update($request->all());
         return redirect()->route('lokasi.index')->with('success', 'Lokasi diupdate');
     }
 
