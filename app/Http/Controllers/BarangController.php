@@ -40,7 +40,7 @@ class BarangController extends Controller
             'kategori_id' => $request->kategori_id,
             'lokasi_id' => $request->lokasi_id,
             'jumlah' => $request->jumlah,
-            'kondisi' => $request->kondisi ?? 'Baik',
+            'kondisi' => strtolower($request->kondisi ?? 'baik'),
             'deskripsi' => $request->deskripsi,
         ]);
 
@@ -62,7 +62,7 @@ class BarangController extends Controller
             'kategori_id' => $request->kategori_id ?? $barang->kategori_id,
             'lokasi_id' => $request->lokasi_id ?? $barang->lokasi_id,
             'jumlah' => $request->jumlah ?? $barang->jumlah,
-            'kondisi' => $request->kondisi ?? $barang->kondisi,
+            'kondisi' => strtolower($request->kondisi ?? $barang->kondisi),
             'deskripsi' => $request->deskripsi ?? $barang->deskripsi,
         ]);
         return redirect()->route('barang.index')->with('success', 'Barang diupdate');
