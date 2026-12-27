@@ -11,11 +11,8 @@ class Lokasi extends Model
     protected $fillable = [
         'kode',
         'nama_ruang',
-        'nama',
-        'nama_lokasi',
         'gedung',
         'lantai',
-        'kapasitas',
         'keterangan',
     ];
 
