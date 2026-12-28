@@ -1,3 +1,5 @@
+@extends('layouts.app')
+@section('content')
 <h1>Edit Peminjaman</h1>
 
 <form action="{{ route('peminjamans.update', $peminjaman->id) }}" method="POST">
@@ -32,3 +34,4 @@
     <button type="submit" style="background:green; color:white; padding:8px 15px; border:none; border-radius:6px;">Update</button>
     <a href="{{ route('peminjamans.index') }}">Batal</a>
 </form>
+@endsection
