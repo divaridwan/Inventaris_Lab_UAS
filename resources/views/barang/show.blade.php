@@ -19,7 +19,7 @@
     </table>
 
     <br>
-    <a href="{{ route('barang.edit', $barang->id) }}">Edit</a> |
-    <a href="{{ route('barang.index') }}">Kembali</a>
+    <a href="{{ route('barangs.edit', $barang->id) }}">Edit</a> |
+    <a href="{{ route('barangs.index') }}">Kembali</a>
 </body>
 </html>

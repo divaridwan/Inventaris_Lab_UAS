@@ -2,7 +2,7 @@
 <div style="max-width: 600px; margin: 20px auto; padding: 0 15px;">
     <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
         <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Tambah Peminjaman</h2>
-        <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Masukkan detail peminjaman barang.</p>
+        <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Masukkan detail peminjaman barangs.</p>
 
         {{-- KOTAK MERAH ERROR - BIAR KELIHATAN --}}
         @if($errors->any())

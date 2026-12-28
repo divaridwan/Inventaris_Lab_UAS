@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Daftar Mutasi Barang') }}
             </h2>
-            <a href="{{ route('mutasi.create') }}" class="px-4 py-2 rounded bg-blue-600 text-gray text-sm">
+            <a href="{{ route('mutasis.create') }}" class="px-4 py-2 rounded bg-blue-600 text-gray text-sm">
                 + Tambah Mutasi
             </a>
         </div>
@@ -52,7 +52,7 @@
                             @empty
                                 <tr>
                                     <td colspan="7" class="px-4 py-6 text-center text-gray-500">
-                                        Belum ada data mutasi barang.
+                                        Belum ada data mutasi barangs.
                                     </td>
                                 </tr>
                             @endforelse

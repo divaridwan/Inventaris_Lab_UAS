@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Tambah Mutasi Barang') }}
             </h2>
-            <a href="{{ route('mutasi.index') }}" class="px-4 py-2 rounded bg-gray-200 text-gray-800 text-sm font-medium hover:bg-gray-300">
+            <a href="{{ route('mutasis.index') }}" class="px-4 py-2 rounded bg-gray-200 text-gray-800 text-sm font-medium hover:bg-gray-300">
                 ← Kembali
             </a>
         </div>
@@ -28,7 +28,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('mutasi.store') }}" method="POST" class="space-y-4">
+                <form action="{{ route('mutasis.store') }}" method="POST" class="space-y-4">
                     @csrf
 
                     <div>
@@ -94,7 +94,7 @@
                     </div>
 
                     <div class="flex justify-end gap-2 pt-2">
-                        <a href="{{ route('mutasi.index') }}" class="px-4 py-2 rounded border border-gray-300 text-gray-700 text-sm hover:bg-gray-50">
+                        <a href="{{ route('mutasis.index') }}" class="px-4 py-2 rounded border border-gray-300 text-gray-700 text-sm hover:bg-gray-50">
                             Batal
                         </a>
                         <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-grey -sm font-medium hover:bg-blue-700">

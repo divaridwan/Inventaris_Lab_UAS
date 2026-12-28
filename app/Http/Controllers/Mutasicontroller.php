@@ -17,7 +17,7 @@ class MutasiController extends Controller
             ->latest()
             ->get();
 
-        return view('mutasi.index', compact('mutasis'));
+        return view('mutasis.index', compact('mutasis'));
     }
 
     public function create()
@@ -25,7 +25,7 @@ class MutasiController extends Controller
         $barangs = Barang::with('lokasi')->get();
         $lokasis = Lokasi::all();
 
-        return view('mutasi.create', compact('barangs', 'lokasis'));
+        return view('mutasis.create', compact('barangs', 'lokasis'));
     }
 
     public function store(Request $request)
@@ -50,7 +50,7 @@ class MutasiController extends Controller
         if ($kondisi === 'rusak berat') {
             return back()
                 ->withInput()
-                ->with('error', 'Barang berkondisi rusak berat tidak dapat dimutasi.');
+                ->with('error', 'Barang berkondisi rusak berat tidak dapat dimutasis.');
         }
 
 
@@ -69,7 +69,7 @@ class MutasiController extends Controller
         });
 
         return redirect()
-            ->route('mutasi.index')
+            ->route('mutasis.index')
             ->with('success', 'Data mutasi barang berhasil disimpan.');
     }
 }

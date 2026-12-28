@@ -11,7 +11,7 @@
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-bold">Daftar Kategori</h2>
-                        <a href="{{ route('kategori.create') }}" style="background:#93c5fd; color:#1e3a8a; padding:8px 16px; border-radius:6px; font-weight:bold; text-decoration:none;">Tambah Kategori</a>
+                        <a href="{{ route('kategoris.create') }}" style="background:#93c5fd; color:#1e3a8a; padding:8px 16px; border-radius:6px; font-weight:bold; text-decoration:none;">Tambah Kategori</a>
                     </div>
                     <table class="w-full border-collapse">
                         <thead>
@@ -25,8 +25,8 @@
                             <tr class="border-t">
                                 <td class="p-3">{{ $kategori->nama }}</td>
                                 <td class="p-3 flex gap-2 justify-center">
-                                    <a href="{{ route('kategori.edit', $kategori->id) }}" style="background:#f9a8d4; color:#831843; padding:6px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">Edit</a>
-                                    <form action="{{ route('kategori.destroy', $kategori->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
+                                    <a href="{{ route('kategoris.edit', $kategori->id) }}" style="background:#f9a8d4; color:#831843; padding:6px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">Edit</a>
+                                    <form action="{{ route('kategoris.destroy', $kategori->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" style="background:#93c5fd; color:#1e3a8a; padding:6px 12px; border-radius:6px; font-weight:bold; border:none; cursor:pointer;">Hapus</button>

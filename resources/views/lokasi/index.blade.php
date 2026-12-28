@@ -11,7 +11,7 @@
                         <div class="bg-green-100 text-green-800 px-4 py-2 rounded mb-4">{{ session('success') }}</div>
                     @endif
 
-                    <a href="{{ route('lokasi.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded inline-block mb-4">Tambah Lokasi</a>
+                    <a href="{{ route('lokasis.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded inline-block mb-4">Tambah Lokasi</a>
 
                     <table class="w-full border">
                         <thead>
@@ -31,8 +31,8 @@
                                 <td class="border px-4 py-2">{{ $l->gedung }}</td>
                                 <td class="border px-4 py-2">{{ $l->lantai }}</td>
                                 <td class="border px-4 py-2 flex gap-2">
-                                    <a href="{{ route('lokasi.edit', $l->id) }}" class="bg-pink-300 px-3 py-1 rounded">Edit</a>
-                                    <form action="{{ route('lokasi.destroy', $l->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
+                                    <a href="{{ route('lokasis.edit', $l->id) }}" class="bg-pink-300 px-3 py-1 rounded">Edit</a>
+                                    <form action="{{ route('lokasis.destroy', $l->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
                                         @csrf @method('DELETE')
                                         <button class="bg-blue-400 text-white px-3 py-1 rounded">Hapus</button>
                                     </form>

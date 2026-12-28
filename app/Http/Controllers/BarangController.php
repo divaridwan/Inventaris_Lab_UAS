@@ -12,14 +12,14 @@ class BarangController extends Controller
     {
         $barangs = Barang::with(['kategori', 'lokasi'])->latest()->get();
         $barang = $barangs;
-        return view('barang.index', compact('barangs', 'barang'));
+        return view('barangs.index', compact('barangs', 'barang'));
     }
 
     public function create()
     {
         $kategoris = Kategori::all();
         $lokasis = Lokasi::all();
-        return view('barang.create', compact('kategoris', 'lokasis'));
+        return view('barangs.create', compact('kategoris', 'lokasis'));
     }
 
     public function store(Request $request)
@@ -44,14 +44,14 @@ class BarangController extends Controller
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambah');
+        return redirect()->route('barangs.index')->with('success', 'Barang berhasil ditambah');
     }
 
     public function edit(Barang $barang)
     {
         $kategoris = Kategori::all();
         $lokasis = Lokasi::all();
-        return view('barang.edit', compact('barang', 'kategoris', 'lokasis'));
+        return view('barangs.edit', compact('barang', 'kategoris', 'lokasis'));
     }
 
     public function update(Request $request, Barang $barang)
@@ -65,17 +65,17 @@ class BarangController extends Controller
             'kondisi' => strtolower($request->kondisi ?? $barang->kondisi),
             'deskripsi' => $request->deskripsi ?? $barang->deskripsi,
         ]);
-        return redirect()->route('barang.index')->with('success', 'Barang diupdate');
+        return redirect()->route('barangs.index')->with('success', 'Barang diupdate');
     }
 
     public function destroy(Barang $barang)
     {
         $barang->delete();
-        return redirect()->route('barang.index')->with('success', 'Barang dihapus');
+        return redirect()->route('barangs.index')->with('success', 'Barang dihapus');
     }
 
     public function show(Barang $barang)
     {
-        return view('barang.show', compact('barang'));
+        return view('barangs.show', compact('barang'));
     }
 }

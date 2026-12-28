@@ -71,7 +71,7 @@
     <div class="card">
       <h3>📦 Daftar Barang</h3>
       <div class="flex">
-        <input type="text" id="cariBarang" placeholder="🔍 Cari barang... (misal: Laptop)" oninput="renderBarang()">
+        <input type="text" id="cariBarang" placeholder="🔍 Cari barangs... (misal: Laptop)" oninput="renderBarang()">
         <select id="filterStok" onchange="renderBarang()">
           <option value="">Semua Stok</option>
           <option value="ada">Stok Tersedia</option>
@@ -84,7 +84,7 @@
     <div class="card">
       <h3>📋 Daftar Peminjaman</h3>
       <div class="flex">
-        <input type="text" id="cariPinjam" placeholder="🔍 Cari peminjam / barang..." oninput="renderPeminjaman()">
+        <input type="text" id="cariPinjam" placeholder="🔍 Cari peminjam / barangs..." oninput="renderPeminjaman()">
         <select id="filterStatus" onchange="renderPeminjaman()">
           <option value="">Semua Status</option>
           <option value="Menunggu">Menunggu</option>
@@ -152,12 +152,12 @@ async function loadBarang(){
   allBarang = data.data || data;
   if(!Array.isArray(allBarang)) allBarang = [];
   renderBarang();
-  document.getElementById('barang_id').innerHTML = allBarang.map(b => `<option value="${b.id}">${b.nama_barang || b.nama} (Stok: ${b.jumlah})</option>`).join('');
+  document.getElementById('barang_id').innerHTML = allbarangs.map(b => `<option value="${b.id}">${b.nama_barang || b.nama} (Stok: ${b.jumlah})</option>`).join('');
 }
 function renderBarang(){
   const q = document.getElementById('cariBarang').value.toLowerCase();
   const f = document.getElementById('filterStok').value;
-  let list = allBarang.filter(b => {
+  let list = allbarangs.filter(b => {
     const nama = (b.nama_barang || b.nama || '').toLowerCase();
     const cocokCari = nama.includes(q);
     const cocokStok = f === 'ada' ? b.jumlah > 0 : f === 'habis' ? b.jumlah <= 0 : true;
@@ -188,7 +188,7 @@ function renderPeminjaman(){
   const q = document.getElementById('cariPinjam').value.toLowerCase();
   const f = document.getElementById('filterStatus').value;
   let list = allPeminjaman.filter(p => {
-    const namaBarang = p.barang ? (p.barang.nama_barang || p.barang.nama || '') : '';
+    const namaBarang = p.barang ? (p.barangs.nama_barang || p.barangs.nama || '') : '';
     const namaUser = p.user ? (p.user.name || '') : '';
     const cocokCari = (namaBarang + ' ' + namaUser + ' ' + p.id).toLowerCase().includes(q);
     const cocokStatus = f ? p.status === f : true;
@@ -200,7 +200,7 @@ function renderPeminjaman(){
   }
   document.getElementById('peminjamanList').innerHTML = list.map(p => `
     <div class="item" style="margin-bottom:10px">
-      <b>#${p.id} - ${p.barang ? (p.barang.nama_barang || p.barang.nama) : '-'}</b>
+      <b>#${p.id} - ${p.barang ? (p.barangs.nama_barang || p.barangs.nama) : '-'}</b>
       <span class="badge ${p.status}">${p.status}</span><br>
       <small>Peminjam: ${p.user ? p.user.name : '-'}</small><br>
       <small>Jumlah: ${p.jumlah_pinjam || p.jumlah || 1}</small><br>

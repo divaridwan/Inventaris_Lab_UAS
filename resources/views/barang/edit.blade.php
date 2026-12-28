@@ -11,7 +11,7 @@
 <body>
     <h1>Edit Barang</h1>
 
-    <form action="{{ route('barang.update', $barang->id) }}" method="POST">
+    <form action="{{ route('barangs.update', $barang->id) }}" method="POST">
         @csrf
         @method('PUT')
 
@@ -54,6 +54,6 @@
         <button type="submit">Update</button>
     </form>
     <br>
-    <a href="{{ route('barang.index') }}">Kembali</a>
+    <a href="{{ route('barangs.index') }}">Kembali</a>
 </body>
 </html>

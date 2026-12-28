@@ -6,7 +6,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <form action="{{ route('barang.store') }}" method="POST">
+                    <form action="{{ route('barangs.store') }}" method="POST">
                         @csrf
                         <label class="block mb-2">Kode Barang</label>
                         <input type="text" name="kode_barang" value="{{ old('kode_barang') }}" class="w-full border rounded px-3 py-2 mb-4" placeholder="BRG-001" required>
@@ -44,7 +44,7 @@
                         <textarea name="deskripsi" class="w-full border rounded px-3 py-2 mb-4" placeholder="Laptop untuk praktikum">{{ old('deskripsi') }}</textarea>
 
                         <button class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
-                        <a href="{{ route('barang.index') }}" class="ml-2">Batal</a>
+                        <a href="{{ route('barangs.index') }}" class="ml-2">Batal</a>
                     </form>
                 </div>
             </div>

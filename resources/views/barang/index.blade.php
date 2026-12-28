@@ -12,7 +12,7 @@
 </head>
 <body>
     <h1>Inventaris Labkom</h1>
-    <a href="{{ route('barang.create') }}" class="btn">+ Tambah Barang</a>
+    <a href="{{ route('barangs.create') }}" class="btn">+ Tambah Barang</a>
 
     <table>
         <thead>
@@ -39,8 +39,8 @@
                 <td>{{ $b->kondisi }}</td>
     <td>
                     <td style="white-space:nowrap;">
-    <a href="{{ route('barang.edit', $b->id) }}" style="background:#f9a8d4; color:#831843; padding:6px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">Edit</a>
-  <form action="{{ route('barang.destroy', $b->id) }}" method="POST" style="display:inline">
+    <a href="{{ route('barangs.edit', $b->id) }}" style="background:#f9a8d4; color:#831843; padding:6px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">Edit</a>
+  <form action="{{ route('barangs.destroy', $b->id) }}" method="POST" style="display:inline">
     @csrf
     @method('DELETE')
     <button type="submit" style="background:#93c5fd; color:#1e3a8a; padding:6px 12px; border-radius:6px; font-weight:bold; border:none; cursor:pointer;">Hapus</button>

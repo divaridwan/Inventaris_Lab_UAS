@@ -10,12 +10,12 @@ class LokasiController extends Controller
     {
         $lokasis = Lokasi::latest()->get();
         $lokasi = $lokasis;
-        return view('lokasi.index', compact('lokasis', 'lokasi'));
+        return view('lokasis.index', compact('lokasis', 'lokasi'));
     }
 
     public function create()
     {
-        return view('lokasi.create');
+        return view('lokasis.create');
     }
 
     public function store(Request $request)
@@ -35,12 +35,12 @@ class LokasiController extends Controller
             'keterangan' => $request->keterangan,
         ]);
 
-        return redirect()->route('lokasi.index')->with('success', 'Lokasi berhasil ditambah');
+        return redirect()->route('lokasis.index')->with('success', 'Lokasi berhasil ditambah');
     }
 
     public function edit(Lokasi $lokasi)
     {
-        return view('lokasi.edit', compact('lokasi'));
+        return view('lokasis.edit', compact('lokasi'));
     }
 
     public function update(Request $request, Lokasi $lokasi)
@@ -52,17 +52,17 @@ class LokasiController extends Controller
             'lantai' => $request->lantai,
             'keterangan' => $request->keterangan,
         ]);
-        return redirect()->route('lokasi.index')->with('success', 'Lokasi diupdate');
+        return redirect()->route('lokasis.index')->with('success', 'Lokasi diupdate');
     }
 
     public function destroy(Lokasi $lokasi)
     {
         $lokasi->delete();
-        return redirect()->route('lokasi.index')->with('success', 'Lokasi dihapus');
+        return redirect()->route('lokasis.index')->with('success', 'Lokasi dihapus');
     }
 
     public function show(Lokasi $lokasi)
     {
-        return view('lokasi.show', compact('lokasi'));
+        return view('lokasis.show', compact('lokasi'));
     }
 }
