@@ -11,16 +11,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. USER ADMIN
         User::firstOrCreate(
             ['email' => 'admin@lab.com'],
-            [
-                'name' => 'Admin Lab',
-                'password' => Hash::make('password'),
-            ]
+            ['name' => 'Admin Lab', 'password' => Hash::make('password')]
         );
 
-        // 2. KATEGORI
+        // KATEGORI - udah bener
         $kategori = [
             ['nama' => 'Elektronik', 'deskripsi' => 'Barang elektronik'],
             ['nama' => 'Furniture', 'deskripsi' => 'Meja kursi dll'],
@@ -30,48 +26,21 @@ class DatabaseSeeder extends Seeder
             DB::table('kategoris')->updateOrInsert(['nama' => $k['nama']], $k);
         }
 
-        // 3. LOKASI
+        // LOKASI - INI YANG DIBENERIN, pakai nama_ruang + kode
         $lokasi = [
-            ['nama' => 'Lab-01', 'deskripsi' => 'Lab Komputer 1'],
-            ['nama' => 'Lab-02', 'deskripsi' => 'Lab Komputer 2'],
-            ['nama' => 'Gudang', 'deskripsi' => 'Gudang penyimpanan'],
+            ['kode' => 'LAB-01', 'nama_ruang' => 'Lab Komputer 1', 'gedung' => 'Gedung A', 'lantai' => '1', 'keterangan' => 'Lab Komputer 1'],
+            ['kode' => 'LAB-02', 'nama_ruang' => 'Lab Komputer 2', 'gedung' => 'Gedung A', 'lantai' => '2', 'keterangan' => 'Lab Komputer 2'],
+            ['kode' => 'GUDANG', 'nama_ruang' => 'Gudang', 'gedung' => 'Gedung B', 'lantai' => '1', 'keterangan' => 'Gudang penyimpanan'],
         ];
         foreach ($lokasi as $l) {
-            DB::table('lokasis')->updateOrInsert(['nama' => $l['nama']], $l);
+            DB::table('lokasis')->updateOrInsert(['kode' => $l['kode']], $l);
         }
 
-        // 4. BARANG - ini yang tadi error
+        // BARANG
         $barang = [
-            [
-                'kode_barang' => 'BRG-001',
-                'nama' => 'Laptop Asus ROG',
-                'kategori_id' => 1,
-                'lokasi_id' => 1,
-                'jumlah' => 5,
-                'kondisi' => 'baik', // WAJIB huruf kecil! baik / rusak_ringan / rusak_berat
-                'foto' => null,
-                'deskripsi' => 'Laptop untuk praktikum',
-            ],
-            [
-                'kode_barang' => 'BRG-002',
-                'nama' => 'Meja Praktikum',
-                'kategori_id' => 2,
-                'lokasi_id' => 1,
-                'jumlah' => 10,
-                'kondisi' => 'baik',
-                'foto' => null,
-                'deskripsi' => 'Meja lab',
-            ],
-            [
-                'kode_barang' => 'BRG-003',
-                'nama' => 'Multimeter',
-                'kategori_id' => 3,
-                'lokasi_id' => 2,
-                'jumlah' => 3,
-                'kondisi' => 'rusak_ringan',
-                'foto' => null,
-                'deskripsi' => 'Alat ukur',
-            ],
+            ['kode_barang' => 'BRG-001', 'nama' => 'Laptop Asus ROG', 'kategori_id' => 1, 'lokasi_id' => 1, 'jumlah' => 5, 'kondisi' => 'baik', 'foto' => null, 'deskripsi' => 'Laptop untuk praktikum'],
+            ['kode_barang' => 'BRG-002', 'nama' => 'Meja Praktikum', 'kategori_id' => 2, 'lokasi_id' => 1, 'jumlah' => 10, 'kondisi' => 'baik', 'foto' => null, 'deskripsi' => 'Meja lab'],
+            ['kode_barang' => 'BRG-003', 'nama' => 'Multimeter', 'kategori_id' => 3, 'lokasi_id' => 2, 'jumlah' => 3, 'kondisi' => 'rusak_ringan', 'foto' => null, 'deskripsi' => 'Alat ukur'],
         ];
         foreach ($barang as $b) {
             DB::table('barangs')->updateOrInsert(['kode_barang' => $b['kode_barang']], $b);
