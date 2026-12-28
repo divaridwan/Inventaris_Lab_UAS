@@ -17,7 +17,7 @@ class MutasiController extends Controller
             ->latest()
             ->get();
 
-        return view('mutasis.index', compact('mutasis'));
+        return view('mutasi.index', compact('mutasis'));
     }
 
     public function create()
@@ -25,7 +25,7 @@ class MutasiController extends Controller
         $barangs = Barang::with('lokasi')->get();
         $lokasis = Lokasi::all();
 
-        return view('mutasis.create', compact('barangs', 'lokasis'));
+        return view('mutasi.create', compact('barangs', 'lokasis'));
     }
 
     public function store(Request $request)

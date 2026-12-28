@@ -53,7 +53,7 @@ class PeminjamanController extends Controller
         // Kurangi stok
         $barang->decrement('jumlah', $request->jumlah);
 
-        return redirect()->route('peminjaman.index')
+        return redirect()->route('peminjamans..index')
             ->with('success', 'Peminjaman berhasil disimpan!');
     }
 

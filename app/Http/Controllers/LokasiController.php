@@ -10,12 +10,12 @@ class LokasiController extends Controller
     {
         $lokasis = Lokasi::latest()->get();
         $lokasi = $lokasis;
-        return view('lokasis.index', compact('lokasis', 'lokasi'));
+        return  view('lokasi.index', compact('lokasis', 'lokasi'));
     }
 
     public function create()
     {
-        return view('lokasis.create');
+        return  view('lokasi.create');
     }
 
     public function store(Request $request)
@@ -40,7 +40,7 @@ class LokasiController extends Controller
 
     public function edit(Lokasi $lokasi)
     {
-        return view('lokasis.edit', compact('lokasi'));
+        return  view('lokasi.edit', compact('lokasi'));
     }
 
     public function update(Request $request, Lokasi $lokasi)
@@ -63,6 +63,6 @@ class LokasiController extends Controller
 
     public function show(Lokasi $lokasi)
     {
-        return view('lokasis.show', compact('lokasi'));
+        return  view('lokasi.show', compact('lokasi'));
     }
 }

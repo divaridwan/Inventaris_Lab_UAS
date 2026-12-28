@@ -15,7 +15,7 @@
 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Dashboard</x-nav-link>
 <x-nav-link :href="route('barangs.index')" :active="request()->routeIs('barangs.*')">Barang</x-nav-link>
 <x-nav-link :href="route('kategoris.index')" :active="request()->routeIs('kategoris.*')">Kategori</x-nav-link>
-<x-nav-link :href="route('peminjaman.index')" :active="request()->routeIs('peminjaman.*')">Peminjaman</x-nav-link>
+<x-nav-link :href="route('peminjamans..index')" :active="request()->routeIs('peminjaman.*')">Peminjaman</x-nav-link>
             </div>
 
             <!-- Settings Dropdown -->

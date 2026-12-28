@@ -10,7 +10,7 @@
 <a href="{{ route('kategoris.index') }}">Lihat Kategori</a></div>
 <div style="background:white;padding:20px;flex:1;text-align:center;border-radius:8px">
 <b style="font-size:28px">{{ \App\Models\Peminjaman::count() }}</b><br>Total Peminjaman<br>
-<a href="{{ route('peminjaman.index') }}">Lihat Peminjaman</a></div>
+<a href="{{ route('peminjamans..index') }}">Lihat Peminjaman</a></div>
 </div>
 <div style="background:white;padding:20px;margin-top:12px;border-radius:8px">
 Selamat datang di Sistem Inventaris Barang!

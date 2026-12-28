@@ -1,6 +1,6 @@
 <h1>Edit Peminjaman</h1>
 
-<form action="{{ route('peminjaman.update', $peminjaman->id) }}" method="POST">
+<form action="{{ route('peminjamans..update', $peminjaman->id) }}" method="POST">
     @csrf
     @method('PUT')
 
@@ -30,5 +30,5 @@
     </select><br><br>
 
     <button type="submit" style="background:green; color:white; padding:8px 15px; border:none; border-radius:6px;">Update</button>
-    <a href="{{ route('peminjaman.index') }}">Batal</a>
+    <a href="{{ route('peminjamans..index') }}">Batal</a>
 </form>
