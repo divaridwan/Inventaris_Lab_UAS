@@ -29,7 +29,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($peminjaman as $index => $peminjaman)
+            @foreach($peminjamans as $index => $peminjaman)
             <tr>
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $peminjaman->peminjam->name ?? '-' }}</td>
