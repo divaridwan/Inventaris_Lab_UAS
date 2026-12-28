@@ -67,12 +67,28 @@ class PeminjamanController extends Controller
             'status' => 'required|string',
         ]);
 
+        $statusLama = $peminjaman->status;
+        $statusBaru = $request->status;
+        $barang = Barang::findOrFail($request->barang_id);
+
+        // Baru dikembalikan -> stok balik
+        if ($statusLama == 'Dipinjam' && $statusBaru == 'Dikembalikan') {
+            $barang->jumlah += $peminjaman->jumlah_pinjam;
+            $barang->save();
+        }
+
+        // Dikembalikan dibatalkan, dipinjam lagi -> stok kurang lagi
+        if ($statusLama == 'Dikembalikan' && $statusBaru == 'Dipinjam') {
+            $barang->jumlah -= $request->jumlah;
+            $barang->save();
+        }
+
         $peminjaman->update([
             'barang_id' => $request->barang_id,
             'jumlah_pinjam' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'tanggal_kembali' => $request->tanggal_kembali,
-            'status' => $request->status,
+            'status' => $statusBaru,
         ]);
 
         return redirect()->route('peminjamans.index')->with('success', 'Peminjaman berhasil diupdate!');
@@ -80,11 +96,15 @@ class PeminjamanController extends Controller
 
     public function destroy(Peminjaman $peminjaman)
     {
-        $barang = $peminjaman->barang;
-        if ($barang) {
-            $barang->jumlah += $peminjaman->jumlah_pinjam;
-            $barang->save();
+        // Kalau yang dihapus masih Dipinjam, stok balik
+        if ($peminjaman->status == 'Dipinjam') {
+            $barang = $peminjaman->barang;
+            if ($barang) {
+                $barang->jumlah += $peminjaman->jumlah_pinjam;
+                $barang->save();
+            }
         }
+
         $peminjaman->delete();
 
         return redirect()->route('peminjamans.index')->with('success', 'Peminjaman berhasil dihapus!');
