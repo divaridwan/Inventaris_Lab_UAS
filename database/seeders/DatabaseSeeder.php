@@ -4,53 +4,77 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. KATEGORI - isi semua kolom string dengan Elektronik
-        if (DB::table('kategoris')->count() == 0) {
-            $data = [];
-            foreach (Schema::getColumnListing('kategoris') as $col) {
-                if (in_array($col, ['id', 'created_at', 'updated_at'])) continue;
-                if ($col == 'kode') $data[$col] = 'KAT-01';
-                else $data[$col] = 'Elektronik';
-            }
-            $kategoriId = DB::table('kategoris')->insertGetId($data);
-        } else {
-            $kategoriId = DB::table('kategoris')->first()->id;
+        // 1. USER ADMIN
+        User::firstOrCreate(
+            ['email' => 'admin@lab.com'],
+            [
+                'name' => 'Admin Lab',
+                'password' => Hash::make('password'),
+            ]
+        );
+
+        // 2. KATEGORI
+        $kategori = [
+            ['nama' => 'Elektronik', 'deskripsi' => 'Barang elektronik'],
+            ['nama' => 'Furniture', 'deskripsi' => 'Meja kursi dll'],
+            ['nama' => 'Alat Lab', 'deskripsi' => 'Alat praktikum'],
+        ];
+        foreach ($kategori as $k) {
+            DB::table('kategoris')->updateOrInsert(['nama' => $k['nama']], $k);
         }
 
-        // 2. LOKASI - isi semua kolom, termasuk nama_ruang
-        if (DB::table('lokasis')->count() == 0) {
-            $data = [];
-            foreach (Schema::getColumnListing('lokasis') as $col) {
-                if (in_array($col, ['id', 'created_at', 'updated_at'])) continue;
-                if ($col == 'kode') $data[$col] = 'LOK-01';
-                else $data[$col] = 'Lab-01';
-            }
-            $lokasiId = DB::table('lokasis')->insertGetId($data);
-        } else {
-            $lokasiId = DB::table('lokasis')->first()->id;
+        // 3. LOKASI
+        $lokasi = [
+            ['nama' => 'Lab-01', 'deskripsi' => 'Lab Komputer 1'],
+            ['nama' => 'Lab-02', 'deskripsi' => 'Lab Komputer 2'],
+            ['nama' => 'Gudang', 'deskripsi' => 'Gudang penyimpanan'],
+        ];
+        foreach ($lokasi as $l) {
+            DB::table('lokasis')->updateOrInsert(['nama' => $l['nama']], $l);
         }
 
-        // 3. BARANG
-        if (DB::table('barangs')->count() == 0) {
-            $data = [];
-            foreach (Schema::getColumnListing('barangs') as $col) {
-                if (in_array($col, ['id', 'created_at', 'updated_at'])) continue;
-                if ($col == 'kode') $data[$col] = 'BRG-01';
-                elseif ($col == 'nama') $data[$col] = 'Laptop';
-                elseif ($col == 'kategori_id') $data[$col] = $kategoriId;
-                elseif ($col == 'lokasi_id') $data[$col] = $lokasiId;
-                elseif ($col == 'jumlah' || $col == 'stok') $data[$col] = 5;
-                elseif ($col == 'kondisi') $data[$col] = 'Baik';
-                elseif ($col == 'tahun') $data[$col] = 2026;
-                else $data[$col] = 'Lab-01';
-            }
-            DB::table('barangs')->insert($data);
+        // 4. BARANG - ini yang tadi error
+        $barang = [
+            [
+                'kode_barang' => 'BRG-001',
+                'nama' => 'Laptop Asus ROG',
+                'kategori_id' => 1,
+                'lokasi_id' => 1,
+                'jumlah' => 5,
+                'kondisi' => 'baik', // WAJIB huruf kecil! baik / rusak_ringan / rusak_berat
+                'foto' => null,
+                'deskripsi' => 'Laptop untuk praktikum',
+            ],
+            [
+                'kode_barang' => 'BRG-002',
+                'nama' => 'Meja Praktikum',
+                'kategori_id' => 2,
+                'lokasi_id' => 1,
+                'jumlah' => 10,
+                'kondisi' => 'baik',
+                'foto' => null,
+                'deskripsi' => 'Meja lab',
+            ],
+            [
+                'kode_barang' => 'BRG-003',
+                'nama' => 'Multimeter',
+                'kategori_id' => 3,
+                'lokasi_id' => 2,
+                'jumlah' => 3,
+                'kondisi' => 'rusak_ringan',
+                'foto' => null,
+                'deskripsi' => 'Alat ukur',
+            ],
+        ];
+        foreach ($barang as $b) {
+            DB::table('barangs')->updateOrInsert(['kode_barang' => $b['kode_barang']], $b);
         }
     }
 }
