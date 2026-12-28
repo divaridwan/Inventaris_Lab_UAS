@@ -17,7 +17,7 @@
             </div>
         @endif
 
-        <form action="{{ route('peminjamans..store') }}" method="POST">
+        <form action="{{ route('peminjamans.store') }}" method="POST">
             @csrf
 
             <label>Barang</label>

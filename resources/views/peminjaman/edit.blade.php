@@ -1,6 +1,6 @@
 <h1>Edit Peminjaman</h1>
 
-<form action="{{ route('peminjamans..update', $peminjaman->id) }}" method="POST">
+<form action="{{ route('peminjamans.update', $peminjaman->id) }}" method="POST">
     @csrf
     @method('PUT')
 

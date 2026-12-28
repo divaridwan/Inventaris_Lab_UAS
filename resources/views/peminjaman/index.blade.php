@@ -11,7 +11,7 @@
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-bold">Daftar Peminjaman</h2>
-                        <a href="{{ route('peminjamans..create') }}" style="background:#93c5fd; color:#1e3a8a; padding:8px 16px; border-radius:6px; font-weight:bold; text-decoration:none;">Tambah Peminjaman</a>
+                        <a href="{{ route('peminjamans.create') }}" style="background:#93c5fd; color:#1e3a8a; padding:8px 16px; border-radius:6px; font-weight:bold; text-decoration:none;">Tambah Peminjaman</a>
                     </div>
                     <table class="w-full border-collapse border border-gray-300">
                         <thead>
@@ -33,27 +33,27 @@
                                 <td class="p-3 border border-gray-300">{{ $peminjaman->tanggal_kembali }}</td>
                                 <td class="p-3 border border-gray-300">{{ $peminjaman->status }}</td>
                                 <td class="p-3 border border-gray-300 flex gap-2 justify-center">
-    <a href="{{ route('peminjamans..edit', $peminjaman->id) }}" style="background:#f9a8d4; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Edit</a>
+    <a href="{{ route('peminjamans.edit', $peminjaman->id) }}" style="background:#f9a8d4; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Edit</a>
 
     @if($peminjaman->status == 'Menunggu')
-        <form action="{{ route('peminjamans..approve', $peminjaman->id) }}" method="POST">
+        <form action="{{ route('peminjamans.approve', $peminjaman->id) }}" method="POST">
             @csrf
             <button type="submit" style="background:#86efac; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Approve</button>
         </form>
-        <form action="{{ route('peminjamans..tolak', $peminjaman->id) }}" method="POST">
+        <form action="{{ route('peminjamans.tolak', $peminjaman->id) }}" method="POST">
             @csrf
             <button type="submit" style="background:#fca5a5; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Tolak</button>
         </form>
     @endif
 
     @if($peminjaman->status == 'Disetujui')
-        <form action="{{ route('peminjamans..kembalikan', $peminjaman->id) }}" method="POST">
+        <form action="{{ route('peminjamans.kembalikan', $peminjaman->id) }}" method="POST">
             @csrf
             <button type="submit" style="background:#93c5fd; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Kembalikan</button>
         </form>
     @endif
 
-    <form action="{{ route('peminjamans..destroy', $peminjaman->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
+    <form action="{{ route('peminjamans.destroy', $peminjaman->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
         @csrf
         @method('DELETE')
         <button type="submit" style="background:#93c5fd; color:#1e3a8a; padding:6px 12px; border-radius:6px;">Hapus</button>
