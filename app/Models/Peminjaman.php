@@ -13,7 +13,7 @@ class Peminjaman extends Model
 
     protected $fillable = [
         'barang_id',
-        'peminjam_id',
+        'user_id',
         'tanggal_pinjam',
         'tanggal_kembali',
         'status',
@@ -28,7 +28,7 @@ class Peminjaman extends Model
 
     public function peminjam()
     {
-        return $this->belongsTo(User::class, 'peminjam_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function lokasi()
