@@ -14,10 +14,8 @@
 
 <div class="box">
   <h2>Edit Peminjaman</h2>
-
   <form action="{{ route('peminjamans.update', $peminjaman->id) }}" method="POST">
-    @csrf
-    @method('PUT')
+    @csrf @method('PUT')
 
     <label>Barang</label>
     <select name="barang_id" required>
@@ -29,7 +27,7 @@
     </select>
 
     <label>Nama Peminjam</label>
-    <input type="text" name="nama_peminjam" value="{{ $peminjaman->nama_peminjam ?? $peminjaman->nama }}" required>
+    <input type="text" value="{{ $peminjaman->peminjam->name ?? '' }}" disabled>
 
     <div class="row">
       <div>
@@ -45,7 +43,7 @@
     <div class="row">
       <div>
         <label>Jumlah</label>
-        <input type="number" name="jumlah" value="{{ $peminjaman->jumlah }}" min="1" required>
+        <input type="number" name="jumlah" value="{{ $peminjaman->jumlah_pinjam }}" min="1" required>
       </div>
       <div>
         <label>Status</label>

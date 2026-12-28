@@ -1,72 +1,69 @@
-<x-app-layout>
-<div style="max-width: 600px; margin: 20px auto; padding: 0 15px;">
-    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-        <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Tambah Peminjaman</h2>
-        <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Masukkan detail peminjaman barangs.</p>
+@extends('layouts.app')
+@section('content')
 
-        {{-- KOTAK MERAH ERROR - BIAR KELIHATAN --}}
-        @if($errors->any())
-            <div style="background: #ffe0e0; color: #c00; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;">
-                <strong>Gagal Simpan:</strong> {{ $errors->first() }}
-            </div>
-        @endif
+<style>
+  .box { max-width: 560px; margin: 30px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.1); font-family: sans-serif; }
+  .box h2 { margin: 0 0 20px; font-size: 22px; }
+  .box label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  .box input, .box select { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 16px; font-size: 14px; box-sizing: border-box; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .btn { background: #4f46e5; color: #fff; border: none; padding: 11px 22px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .back { margin-left: 10px; color: #555; text-decoration: none; font-size: 14px; }
+  .error { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+</style>
 
-        @if(session('success'))
-            <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
-                {{ session('success') }}
-            </div>
-        @endif
+<div class="box">
+  <h2>Tambah Peminjaman</h2>
 
-        <form action="{{ route('peminjamans.store') }}" method="POST">
-            @csrf
+  @if(session('error'))
+    <div class="error">{{ session('error') }}</div>
+  @endif
 
-            <label>Barang</label>
-            <select name="barang_id" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:5px;">
-                <option value="">-- Pilih Barang --</option>
-                @foreach($barangs as $b)
-                    <option value="{{ $b->id }}" {{ old('barang_id') == $b->id ? 'selected' : '' }}>
-                        {{ $b->nama }} - Stok: {{ $b->stok }}
-                    </option>
-                @endforeach
-            </select>
-            @error('barang_id') <p style="color:red; font-size:13px;">{{ $message }}</p> @enderror
-            <br><br>
+  <form action="{{ route('peminjamans.store') }}" method="POST">
+    @csrf
 
-            <label>Nama Peminjam</label>
-            <input type="text" name="nama_peminjam" value="{{ old('nama_peminjam') }}" placeholder="Masukkan nama peminjam"
-                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:5px;">
-            @error('nama_peminjam') <p style="color:red; font-size:13px;">{{ $message }}</p> @enderror
-            <br><br>
+    <label>Barang</label>
+    <select name="barang_id" required>
+      <option value="">-- Pilih Barang --</option>
+      @foreach($barangs as $b)
+        <option value="{{ $b->id }}" {{ old('barang_id') == $b->id ? 'selected' : '' }}>
+          {{ $b->nama_barang ?? $b->nama }} - Stok: {{ $b->jumlah ?? $b->stok }}
+        </option>
+      @endforeach
+    </select>
 
-            <label>Tanggal Pinjam</label>
-            <input type="date" name="tanggal_pinjam" value="{{ old('tanggal_pinjam') }}"
-                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:5px;">
-            @error('tanggal_pinjam') <p style="color:red; font-size:13px;">{{ $message }}</p> @enderror
-            <br><br>
+    <label>Nama Peminjam</label>
+    <input type="text" value="{{ auth()->user()->name ?? '' }}" disabled>
 
-            <label>Tanggal Kembali</label>
-            <input type="date" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}"
-                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:5px;">
-            @error('tanggal_kembali') <p style="color:red; font-size:13px;">{{ $message }}</p> @enderror
-            <br><br>
-
-            <label>Jumlah</label>
-            <input type="number" name="jumlah" value="{{ old('jumlah', 1) }}" min="1"
-                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:5px;">
-            @error('jumlah') <p style="color:red; font-size:13px;">{{ $message }}</p> @enderror
-            <br><br>
-
-            <label>Status</label>
-            <select name="status" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:15px;">
-                <option value="Dipinjam" {{ old('status') == 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
-                <option value="Dikembalikan" {{ old('status') == 'Dikembalikan' ? 'selected' : '' }}>Dikembalikan</option>
-            </select>
-
-            <div style="display:flex; gap:10px;">
-                <a href="{{ route('peminjamans.index') }}" style="flex:1; text-align:center; padding:12px; background:#f1f1f1; border-radius:8px; text-decoration:none; color:#333;">Batal</a>
-                <button type="submit" style="flex:1; padding:12px; background:#2563eb; color:white; border:none; border-radius:8px; cursor:pointer;">Simpan</button>
-            </div>
-        </form>
+    <div class="row">
+      <div>
+        <label>Tanggal Pinjam</label>
+        <input type="date" name="tanggal_pinjam" value="{{ old('tanggal_pinjam') }}" required>
+      </div>
+      <div>
+        <label>Tanggal Kembali</label>
+        <input type="date" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}" required>
+      </div>
     </div>
+
+    <div class="row">
+      <div>
+        <label>Jumlah</label>
+        <input type="number" name="jumlah" value="{{ old('jumlah', 1) }}" min="1" required>
+      </div>
+      <div>
+        <label>Status</label>
+        <select name="status" required>
+          <option value="Dipinjam" selected>Dipinjam</option>
+          <option value="Dikembalikan">Dikembalikan</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Simpan</button>
+    <a href="{{ route('peminjamans.index') }}" class="back">Kembali</a>
+  </form>
 </div>
-</x-app-layout>
+
+@endsection

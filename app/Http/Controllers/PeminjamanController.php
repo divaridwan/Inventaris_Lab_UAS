@@ -10,7 +10,7 @@ class PeminjamanController extends Controller
 {
     public function index()
     {
-        $peminjamans = Peminjaman::with('barang')->latest()->get();
+        $peminjamans = Peminjaman::with(['barang', 'peminjam'])->latest()->get();
         return view('peminjamans.index', compact('peminjamans'));
     }
 
@@ -24,8 +24,6 @@ class PeminjamanController extends Controller
     {
         $request->validate([
             'barang_id' => 'required|exists:barangs,id',
-            'nama_peminjam' => 'nullable|string|max:255',
-            'nama' => 'nullable|string|max:255',
             'jumlah' => 'required|integer|min:1',
             'tanggal_pinjam' => 'required|date',
             'tanggal_kembali' => 'required|date',
@@ -40,8 +38,8 @@ class PeminjamanController extends Controller
 
         Peminjaman::create([
             'barang_id' => $request->barang_id,
-            'nama_peminjam' => $request->nama_peminjam ?? $request->nama,
-            'jumlah' => $request->jumlah,
+            'user_id' => auth()->id(),
+            'jumlah_pinjam' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'tanggal_kembali' => $request->tanggal_kembali,
             'status' => $request->status ?? 'Dipinjam',
@@ -63,7 +61,6 @@ class PeminjamanController extends Controller
     {
         $request->validate([
             'barang_id' => 'required|exists:barangs,id',
-            'nama_peminjam' => 'nullable|string|max:255',
             'jumlah' => 'required|integer|min:1',
             'tanggal_pinjam' => 'required|date',
             'tanggal_kembali' => 'required|date',
@@ -72,8 +69,7 @@ class PeminjamanController extends Controller
 
         $peminjaman->update([
             'barang_id' => $request->barang_id,
-            'nama_peminjam' => $request->nama_peminjam ?? $request->nama,
-            'jumlah' => $request->jumlah,
+            'jumlah_pinjam' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'tanggal_kembali' => $request->tanggal_kembali,
             'status' => $request->status,
@@ -86,7 +82,7 @@ class PeminjamanController extends Controller
     {
         $barang = $peminjaman->barang;
         if ($barang) {
-            $barang->jumlah += $peminjaman->jumlah;
+            $barang->jumlah += $peminjaman->jumlah_pinjam;
             $barang->save();
         }
         $peminjaman->delete();
