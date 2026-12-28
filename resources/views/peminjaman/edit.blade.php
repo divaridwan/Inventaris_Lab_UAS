@@ -30,5 +30,5 @@
     </select><br><br>
 
     <button type="submit" style="background:green; color:white; padding:8px 15px; border:none; border-radius:6px;">Update</button>
-    <a href="{{ route('peminjamans..index') }}">Batal</a>
+    <a href="{{ route('peminjamans.index') }}">Batal</a>
 </form>

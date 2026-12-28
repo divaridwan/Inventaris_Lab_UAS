@@ -63,7 +63,7 @@
             </select>
 
             <div style="display:flex; gap:10px;">
-                <a href="{{ route('peminjamans..index') }}" style="flex:1; text-align:center; padding:12px; background:#f1f1f1; border-radius:8px; text-decoration:none; color:#333;">Batal</a>
+                <a href="{{ route('peminjamans.index') }}" style="flex:1; text-align:center; padding:12px; background:#f1f1f1; border-radius:8px; text-decoration:none; color:#333;">Batal</a>
                 <button type="submit" style="flex:1; padding:12px; background:#2563eb; color:white; border:none; border-radius:8px; cursor:pointer;">Simpan</button>
             </div>
         </form>
