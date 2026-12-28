@@ -19,6 +19,8 @@ class Peminjaman extends Model
         'status',
         'denda',
         'lokasi_id',
+        'nama_peminjam',
+        'jumlah_pinjam',
     ];
 
     public function barang()

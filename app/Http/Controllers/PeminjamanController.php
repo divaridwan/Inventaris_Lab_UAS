@@ -44,7 +44,7 @@ class PeminjamanController extends Controller
             'barang_id' => $request->barang_id,
             'user_id' => auth()->id() ?? 1,
             'nama_peminjam' => $request->nama_peminjam ?? $request->nama ?? 'Tanpa Nama',
-            'jumlah' => $request->jumlah,
+            'jumlah_pinjam' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'tanggal_kembali' => $request->tanggal_kembali,
             'status' => 'Dipinjam',
