@@ -4,10 +4,10 @@
 <div style="display:flex;gap:12px">
 <div style="background:white;padding:20px;flex:1;text-align:center;border-radius:8px">
 <b style="font-size:28px">{{ \App\Models\Barang::count() }}</b><br>Total Barang<br>
-<a href="{{ route('barang.index') }}">Lihat Barang</a></div>
+<a href="{{ route('barangs.index') }}">Lihat Barang</a></div>
 <div style="background:white;padding:20px;flex:1;text-align:center;border-radius:8px">
 <b style="font-size:28px">{{ \App\Models\Kategori::count() }}</b><br>Total Kategori<br>
-<a href="{{ route('kategori.index') }}">Lihat Kategori</a></div>
+<a href="{{ route('kategoris.index') }}">Lihat Kategori</a></div>
 <div style="background:white;padding:20px;flex:1;text-align:center;border-radius:8px">
 <b style="font-size:28px">{{ \App\Models\Peminjaman::count() }}</b><br>Total Peminjaman<br>
 <a href="{{ route('peminjaman.index') }}">Lihat Peminjaman</a></div>
