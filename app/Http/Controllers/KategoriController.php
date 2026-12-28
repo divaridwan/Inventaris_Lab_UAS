@@ -22,7 +22,7 @@ class KategoriController extends Controller
     {
         $request->validate(['nama' => 'required']);
         Kategori::create($request->only('nama'));
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategoris.index');
     }
 
     public function edit(Kategori $kategori)
@@ -34,12 +34,12 @@ class KategoriController extends Controller
     {
         $request->validate(['nama' => 'required']);
         $kategori->update($request->only('nama'));
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategoris.index');
     }
 
     public function destroy(Kategori $kategori)
     {
         $kategori->delete();
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategoris.index');
     }
 }
