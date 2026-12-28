@@ -12,7 +12,10 @@
 </head>
 <body>
     <h1>Inventaris Labkom</h1>
-    <a href="{{ route('barangs.create') }}" class="btn">+ Tambah Barang</a>
+    <a href="{{ route('barangs.create') }}" class="btn">+ Tambah Barang</a><form method="GET" action="{{ route('barangs.index') }}" style="margin:15px 0;">
+    <input type="text" name="search" placeholder="Cari barang..." value="{{ request('search') }}" style="padding:8px;width:250px;">
+    <button type="submit" class="btn">Cari</button>
+</form>
 
     <table>
         <thead>

@@ -8,12 +8,16 @@ use Illuminate\Http\Request;
 
 class BarangController extends Controller
 {
-    public function index()
-    {
-        $barangs = Barang::with(['kategori', 'lokasi'])->latest()->get();
-        $barang = $barangs;
-        return view('barang.index', compact('barangs', 'barang'));
-    }
+    public function index(Request $request)
+{
+    $barangs = Barang::with(['kategori', 'lokasi'])
+        ->when($request->search, function($q) use ($request) {
+            $q->where('nama', 'like', '%' . $request->search . '%')
+              ->orWhere('kode_barang', 'like', '%' . $request->search . '%');
+        })->latest()->get();
+
+    return view('barangs.index', compact('barangs'));
+}
 
     public function create()
     {
