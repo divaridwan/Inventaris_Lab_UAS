@@ -16,7 +16,7 @@ class BarangController extends Controller
               ->orWhere('kode_barang', 'like', '%' . $request->search . '%');
         })->latest()->get();
 
-    return view('barangs.index', compact('barangs'));
+    return view('barang.index', compact('barangs', 'barang'));
 }
 
     public function create()
