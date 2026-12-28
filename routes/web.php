@@ -24,14 +24,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('lokasis', LokasiController::class);
     Route::resource('kategoris', KategoriController::class);
     Route::resource('barangs', BarangController::class);
-    Route::resource('peminjaman', PeminjamanController::class);
+    Route::resource('peminjamans', PeminjamanController::class);
     Route::resource('mutasis', MutasiController::class);
 
     Route::resource('users', UserController::class);
     Route::get('/users/{user}/reset-password', [UserController::class, 'resetPasswordForm'])->name('users.reset-password-form');
     Route::post('/users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password');
 
-    Route::get('/peminjaman/{peminjaman}/print', [PeminjamanController::class, 'print'])->name('peminjaman.print');
+    Route::get('/peminjamans/{peminjaman}/print', [PeminjamanController::class, 'print'])->name('peminjamans.print');
 });
 
 require __DIR__.'/auth.php';
