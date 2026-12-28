@@ -2,80 +2,49 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Lokasi;
-use App\Models\Kategori;
 use App\Models\Barang;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Kategori;
+use App\Models\Lokasi;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
-{
-    // Hapus user lama 
-    User::query()->delete();
+    {
+        // 1. KATEGORI
+        if (Kategori::count() == 0) {
+            if (Schema::hasColumn('kategoris', 'nama')) {
+                $kategori = Kategori::create(['nama' => 'Elektronik']);
+            } else {
+                $kategori = Kategori::create(['nama_kategori' => 'Elektronik']);
+            }
+        } else {
+            $kategori = Kategori::first();
+        }
 
-    User::create([
-        'name' => 'Admin Lab',
-        'email' => 'admin@lab.com',
-        'password' => bcrypt('admin123'),
-        'role' => 'admin',
-    ]);
+        // 2. LOKASI
+        if (Lokasi::count() == 0) {
+            if (Schema::hasColumn('lokasis', 'nama')) {
+                $lokasi = Lokasi::create(['nama' => 'Lab-01']);
+            } else {
+                $lokasi = Lokasi::create(['nama_lokasi' => 'Lab-01']);
+            }
+        } else {
+            $lokasi = Lokasi::first();
+        }
 
-    User::create([
-        'name' => 'Petugas Lab',
-        'email' => 'petugas@lab.com',
-        'password' => bcrypt('petugas123'),
-        'role' => 'petugas',
-    ]);
-
-    Lokasi::create([
-            'kode' => 'LAB-01',
-            'nama_ruang' => 'Laboratorium Komputer 1',
-            'gedung' => 'Gedung Utama',
-            'lantai' => '2',
-            'keterangan' => 'Ruang praktikum utama',
-    ]);
-
-     Lokasi::create([
-            'kode' => 'LAB-02',
-            'nama_ruang' => 'Laboratorium Komputer 2',
-            'gedung' => 'Gedung Utama',
-            'lantai' => '2',
-            'keterangan' => 'Ruang praktikum jaringan',
-    ]);
-
-    Kategori::create([
-            'nama' => 'Komputer & PC',
-            'deskripsi' => 'Perangkat komputer desktop, monitor, dan aksesoris utama',
-    ]);
-
-    Kategori::create([
-            'nama' => 'Jaringan & Kabel',
-            'deskripsi' => 'Switch, router, access point, dan kabel LAN',
-    ]);
-
-    $kategoriKomputer = Kategori::where('nama', 'Komputer & PC')->first();
-    $lokasiLab1 = Lokasi::where('kode', 'LAB-01')->first();
-
-    if ($kategoriKomputer && $lokasiLab1) {
-
-    Barang::create([
-            'kode_barang' => 'BRG-001',
-            'nama' => 'PC Desktop Praktikum',
-            'kategori_id' => $kategoriKomputer->id,
-            'lokasi_id' => $lokasiLab1->id,
-            'jumlah' => 20,
-            'kondisi' => 'baik',
-            'foto' => null,
-            'deskripsi' => 'Unit komputer untuk praktikum mahasiswa',
-    ]);
-}
-}
+        // 3. BARANG - cuma pakai kolom jumlah, TANPA stok
+        if (Barang::count() == 0) {
+            Barang::create([
+                'kode' => 'BRG-01',
+                'nama' => 'Laptop',
+                'kategori_id' => $kategori->id,
+                'lokasi_id' => $lokasi->id,
+                'jumlah' => 5,
+                'kondisi' => 'Baik',
+                'tahun' => 2026,
+            ]);
+        }
+    }
 }
