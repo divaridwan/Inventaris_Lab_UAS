@@ -13,8 +13,8 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Dashboard</x-nav-link>
-<x-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.*')">Barang</x-nav-link>
-<x-nav-link :href="route('kategori.index')" :active="request()->routeIs('kategori.*')">Kategori</x-nav-link>
+<x-nav-link :href="route('barangs.index')" :active="request()->routeIs('barangs.*')">Barang</x-nav-link>
+<x-nav-link :href="route('kategoris.index')" :active="request()->routeIs('kategoris.*')">Kategori</x-nav-link>
 <x-nav-link :href="route('peminjaman.index')" :active="request()->routeIs('peminjaman.*')">Peminjaman</x-nav-link>
             </div>
 
