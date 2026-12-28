@@ -12,14 +12,14 @@ class BarangController extends Controller
     {
         $barangs = Barang::with(['kategori', 'lokasi'])->latest()->get();
         $barang = $barangs;
-        return view('barangs.index', compact('barangs', 'barang'));
+        return view('barang.index', compact('barangs', 'barang'));
     }
 
     public function create()
     {
         $kategoris = Kategori::all();
         $lokasis = Lokasi::all();
-        return view('barangs.create', compact('kategoris', 'lokasis'));
+        return view('barang.create', compact('kategoris', 'lokasis'));
     }
 
     public function store(Request $request)
@@ -51,7 +51,7 @@ class BarangController extends Controller
     {
         $kategoris = Kategori::all();
         $lokasis = Lokasi::all();
-        return view('barangs.edit', compact('barang', 'kategoris', 'lokasis'));
+        return view('barang.edit', compact('barang', 'kategoris', 'lokasis'));
     }
 
     public function update(Request $request, Barang $barang)
@@ -76,6 +76,6 @@ class BarangController extends Controller
 
     public function show(Barang $barang)
     {
-        return view('barangs.show', compact('barang'));
+        return view('barang.show', compact('barang'));
     }
 }
