@@ -4,7 +4,7 @@
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>Daftar Peminjaman</h4>
-        <a href="{{ route('peminjaman.create') }}" class="btn btn-primary">+ Tambah Peminjaman</a>
+        <a href="{{ route('peminjamans.create') }}" class="btn btn-primary">+ Tambah Peminjaman</a>
     </div>
 
     @if(session('success'))
@@ -39,8 +39,8 @@
                 <td>{{ $peminjaman->tanggal_kembali }}</td>
                 <td><span class="badge bg-{{ $peminjaman->status == 'Dipinjam' ? 'warning' : 'success' }}">{{ $peminjaman->status }}</span></td>
                 <td>
-                    <a href="{{ route('peminjaman.edit', $peminjaman->id) }}" class="btn btn-sm btn-warning">Edit</a>
-                    <form action="{{ route('peminjaman.destroy', $peminjaman->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin hapus?')">
+                    <a href="{{ route('peminjamans.edit', $peminjaman->id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ route('peminjamans.destroy', $peminjaman->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin hapus?')">
                         @csrf
                         @method('DELETE')
                         <button class="btn btn-sm btn-danger">Hapus</button>
