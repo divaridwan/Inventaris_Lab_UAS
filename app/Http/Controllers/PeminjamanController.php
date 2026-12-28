@@ -11,58 +11,86 @@ class PeminjamanController extends Controller
     public function index()
     {
         $peminjamans = Peminjaman::with('barang')->latest()->get();
-        return view('peminjaman.index', compact('peminjamans'));
+        return view('peminjamans.index', compact('peminjamans'));
     }
 
     public function create()
     {
         $barangs = Barang::all();
-        return view('peminjaman.create', compact('barangs'));
+        return view('peminjamans.create', compact('barangs'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'barang_id' => 'required|exists:barangs,id',
-            'nama_peminjam' => 'nullable|string',
-            'nama' => 'nullable|string',
+            'nama_peminjam' => 'nullable|string|max:255',
+            'nama' => 'nullable|string|max:255',
             'jumlah' => 'required|integer|min:1',
             'tanggal_pinjam' => 'required|date',
-            'tanggal_kembali' => 'required|date|after_or_equal:tanggal_pinjam',
+            'tanggal_kembali' => 'required|date',
+            'status' => 'nullable|string',
         ]);
 
         $barang = Barang::findOrFail($request->barang_id);
 
-        // CEK STOK - pakai kolom jumlah
         if ($request->jumlah > $barang->jumlah) {
-            return back()
-                ->withInput()
-                ->with('error', 'Stok tidak cukup! Sisa stok ' . $barang->nama . ' hanya ' . $barang->jumlah);
+            return back()->withInput()->with('error', 'Stok tidak cukup! Sisa stok: ' . $barang->jumlah);
         }
 
         Peminjaman::create([
             'barang_id' => $request->barang_id,
-            'user_id' => auth()->id() ?? 1,
-            'jumlah_pinjam' => $request->jumlah,
+            'nama_peminjam' => $request->nama_peminjam ?? $request->nama,
+            'jumlah' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'tanggal_kembali' => $request->tanggal_kembali,
-            'status' => 'Dipinjam',
+            'status' => $request->status ?? 'Dipinjam',
         ]);
 
-        // Kurangi stok
-        $barang->decrement('jumlah', $request->jumlah);
+        $barang->jumlah -= $request->jumlah;
+        $barang->save();
 
-        return redirect()->route('peminjamans.index')
-            ->with('success', 'Peminjaman berhasil disimpan!');
+        return redirect()->route('peminjamans.index')->with('success', 'Peminjaman berhasil disimpan!');
+    }
+
+    public function edit(Peminjaman $peminjaman)
+    {
+        $barangs = Barang::all();
+        return view('peminjamans.edit', compact('peminjaman', 'barangs'));
     }
 
     public function update(Request $request, Peminjaman $peminjaman)
     {
-        // Tombol Kembalikan
-        if ($peminjaman->status == 'Dipinjam') {
-            $peminjaman->update(['status' => 'Dikembalikan']);
-            $peminjaman->barang->increment('jumlah', $peminjaman->jumlah);
+        $request->validate([
+            'barang_id' => 'required|exists:barangs,id',
+            'nama_peminjam' => 'nullable|string|max:255',
+            'jumlah' => 'required|integer|min:1',
+            'tanggal_pinjam' => 'required|date',
+            'tanggal_kembali' => 'required|date',
+            'status' => 'required|string',
+        ]);
+
+        $peminjaman->update([
+            'barang_id' => $request->barang_id,
+            'nama_peminjam' => $request->nama_peminjam ?? $request->nama,
+            'jumlah' => $request->jumlah,
+            'tanggal_pinjam' => $request->tanggal_pinjam,
+            'tanggal_kembali' => $request->tanggal_kembali,
+            'status' => $request->status,
+        ]);
+
+        return redirect()->route('peminjamans.index')->with('success', 'Peminjaman berhasil diupdate!');
+    }
+
+    public function destroy(Peminjaman $peminjaman)
+    {
+        $barang = $peminjaman->barang;
+        if ($barang) {
+            $barang->jumlah += $peminjaman->jumlah;
+            $barang->save();
         }
-        return back()->with('success', 'Barang berhasil dikembalikan!');
+        $peminjaman->delete();
+
+        return redirect()->route('peminjamans.index')->with('success', 'Peminjaman berhasil dihapus!');
     }
 }
